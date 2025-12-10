@@ -1,0 +1,192 @@
+// ─────────────────────────────────────────────────────────────
+//  Niri — Dual Monitor, ISTP-KISS, Nordic-Polar + Mist-Titan
+//  Theme: grounded earth + faint amber energy
+//  Cleaned, optimized, and harmonized with Wayland workflow
+// ─────────────────────────────────────────────────────────────
+
+environment {
+    GTK_THEME "Nordic-Polar"
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            options "ctrl:nocaps"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+}
+
+//
+// ─── OUTPUTS ───────────────────────────────────────────────
+//
+
+output "Samsung Electric Company SyncMaster H9XQ316487" {
+    mode "1680x1050@59.883"
+    scale 1
+    transform "normal"
+    position x=0 y=0
+}
+
+output "PNP(BNQ) BenQ EX240N ETJ6N03555SL0" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "normal"
+    position x=1680 y=0
+}
+
+//
+// ─── LAYOUT ───────────────────────────────────────────────
+//
+
+layout {
+    gaps 12
+
+    center-focused-column "on-overflow"
+    default-column-width { proportion 0.50; }
+
+    focus-ring {
+        width 2
+        active-color "#caa86a"     // amber-gold highlight
+        inactive-color "#47433e"   // grounded charcoal
+    }
+
+    shadow {
+        on
+        softness 22
+        spread 3
+        offset x=0 y=4
+        color "#0005"
+    }
+
+    struts {}
+}
+
+//
+// ─── AUTOSTART ─────────────────────────────────────────────
+//
+
+spawn-at-startup "swaybg" "-i" "/home/tiboitel/Pictures/wallpapers/guild-wars-mist.jpg" "-m" "fill"
+spawn-at-startup "waybar"
+spawn-at-startup "xwayland-satellite"
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+//
+// ─── ANIMATIONS ───────────────────────────────────────────
+//
+
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+}
+
+//
+// ─── WINDOW RULES ──────────────────────────────────────────
+//
+
+window-rule {
+    match app-id="wezterm"
+    default-column-width { proportion 0.47; }
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+//
+// ─── BINDINGS ─────────────────────────────────────────────
+//
+
+binds {
+    // Applications
+    Mod+T { spawn "alacritty"; }
+    Mod+D { spawn "fuzzel"; }
+
+    // Window management
+    Mod+Q { close-window; }
+    Mod+O { toggle-overview; }
+    Mod+S { toggle-window-floating; } 
+
+    // Focus movement
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+
+    // Move windows/columns
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+
+    // Monitor focus
+    Mod+Shift+H { focus-monitor-left; }
+    Mod+Shift+L { focus-monitor-right; }
+
+    // Workspace navigation
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+
+    // Column actions
+    Mod+F { maximize-column; }
+    Mod+C { center-column; }
+
+    // Screenshots
+    Print { screenshot; }
+
+    // Exit
+    Mod+Shift+E { quit; }
+
+    //
+    // ─── MEDIA KEYS (PipeWire) ─────────────────────────────────
+    //   Volume buttons modify volume
+    //
+
+    XF86AudioRaiseVolume { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        { spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+}

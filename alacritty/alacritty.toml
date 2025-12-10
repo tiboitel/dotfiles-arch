@@ -1,0 +1,48 @@
+
+[colors.bright]
+black = "#2a2c36"
+blue = "#9cc3ff"
+cyan = "#a7e8ff"
+green = "#b4f7d1"
+magenta = "#d8b4ff"
+red = "#ff8787"
+white = "#ffffff"
+yellow = "#ffe29d"
+
+[colors.normal]
+black = "#1c1e26"
+blue = "#6ca0ff"
+cyan = "#7dd8ff"
+green = "#9be7c4"
+magenta = "#c093ff"
+red = "#ff6b6b"
+white = "#f5f5f5"
+yellow = "#f4d67a"
+
+[colors.primary]
+background = "#0e1018"
+foreground = "#cfe2ff"
+
+[cursor]
+style = "Beam"
+
+[font]
+size = 12.5
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+
+[scrolling]
+history = 10000
+multiplier = 5
+
+[window]
+dynamic_title = true
+opacity = 0.92
+
+[window.padding]
+x = 10
+y = 10
+
+[general]
+live_config_reload = true
