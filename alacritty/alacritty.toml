@@ -1,47 +1,57 @@
-
 [colors.bright]
-black = "#2a2c36"
-blue = "#9cc3ff"
-cyan = "#a7e8ff"
-green = "#b4f7d1"
-magenta = "#d8b4ff"
-red = "#ff8787"
-white = "#ffffff"
-yellow = "#ffe29d"
+black = "#45475a"
+blue = "#89b4fa"
+cyan = "#94e2d5"
+green = "#a6e3a1"
+magenta = "#f5c2e7"
+red = "#f38ba8"
+white = "#bac2de"
+yellow = "#f9e2af"
 
 [colors.normal]
-black = "#1c1e26"
-blue = "#6ca0ff"
-cyan = "#7dd8ff"
-green = "#9be7c4"
-magenta = "#c093ff"
-red = "#ff6b6b"
-white = "#f5f5f5"
-yellow = "#f4d67a"
+black = "#181825"
+blue = "#89b4fa"
+cyan = "#94e2d5"
+green = "#a6e3a1"
+magenta = "#cba6f7"
+red = "#f38ba8"
+white = "#cdd6f4"
+yellow = "#f9e2af"
 
 [colors.primary]
-background = "#0e1018"
-foreground = "#cfe2ff"
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+dim_foreground = "#7f849f"
+bright_foreground = "#cdd6f4"
+
+[colors.cursor]
+text = "#1e1e2e"
+cursor = "#f5e0dc"
+
+[colors.selection]
+text = "#1e1e2e"
+background = "#f5e0dc"
 
 [cursor]
 style = "Beam"
 
 [font]
-size = 12.5
+size = 12.0
 
 [font.normal]
-family = "JetBrainsMono Nerd Font"
+family = "JetBrains Mono"
 
 [scrolling]
 history = 10000
-multiplier = 5
+multiplier = 3
 
 [window]
-dynamic_title = true
-opacity = 0.92
+dynamic_title = false
+decorations = "None"
+opacity = 0.95
 
 [window.padding]
-x = 10
+x = 12
 y = 10
 
 [general]

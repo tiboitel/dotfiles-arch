@@ -1,17 +1,17 @@
 // ─────────────────────────────────────────────────────────────
-//  Niri — Dual Monitor, ISTP-KISS, Nordic-Polar + Mist-Titan
-//  Theme: grounded earth + faint amber energy
-//  Cleaned, optimized, and harmonized with Wayland workflow
+//  Niri — Dual Monitor, ISTP-KISS, Nordic-Polar + Mist-Photon
+//  Theme: atmospheric mist + steel blue accents
 // ─────────────────────────────────────────────────────────────
 
 environment {
-    GTK_THEME "Nordic-Polar"
+	GTK_THEME "Nordic-Polar"
+	ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
 input {
     keyboard {
         xkb {
-            layout "us"
+            layout "us,fr"
             options "ctrl:nocaps"
         }
         numlock
@@ -52,9 +52,10 @@ layout {
     default-column-width { proportion 0.50; }
 
     focus-ring {
-        width 2
-        active-color "#caa86a"     // amber-gold highlight
-        inactive-color "#47433e"   // grounded charcoal
+       	off 
+	width 2
+        active-color "#8fa4b8"     // steel blue highlight
+        inactive-color "#3d4654"   // slate charcoal
     }
 
     shadow {
@@ -62,7 +63,7 @@ layout {
         softness 22
         spread 3
         offset x=0 y=4
-        color "#0005"
+        color "#0008"
     }
 
     struts {}
@@ -75,6 +76,9 @@ layout {
 spawn-at-startup "swaybg" "-i" "/home/tiboitel/Pictures/wallpapers/guild-wars-mist.jpg" "-m" "fill"
 spawn-at-startup "waybar"
 spawn-at-startup "xwayland-satellite"
+spawn-at-startup "wl-clip-persist" "--clipboard" "both"
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
+spawn-at-startup "sh" "-c" "wl-paste --type image --watch cliphist store"
 
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
@@ -133,6 +137,22 @@ window-rule {
     open-floating true
 }
 
+// Awakened PoE Trade - overlay for Path of Exile
+window-rule {
+    match app-id="awakened-poe-trade"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 450; }
+    default-floating-position x=0 y=0 relative-to="top-left"
+    open-focused false
+}
+
+window-rule {
+    match app-id="steam_app_238960"
+    open-fullscreen true
+}
+
+
 //
 // ─── BINDINGS ─────────────────────────────────────────────
 //
@@ -189,4 +209,12 @@ binds {
     XF86AudioRaiseVolume { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
     XF86AudioLowerVolume { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     XF86AudioMute        { spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+
+    // Volume keys alternatives (F7/F8 and F21/F22)
+    F7 { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    F8 { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    F21 { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    F22 { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86MonBrightnessUp { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86MonBrightnessDown { spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
 }

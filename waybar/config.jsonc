@@ -2,130 +2,91 @@
   "layer": "top",
   "position": "top",
   "autohide": true,
-  "autohide-blocked": false,
   "exclusive": true,
-  "passthrough": false,
   "gtk-layer-shell": true,
-  /* === Modules Order === */
   "modules-left": [
-    "custom/archicon",
+    "custom/arch",
     "clock",
     "cpu",
     "memory",
-    "disk",
+    "custom/gpu",
     "temperature"
   ],
   "modules-center": [
-    "hyprland/workspaces"
+    "niri/workspaces"
   ],
   "modules-right": [
     "wlr/taskbar",
-    "idle_inhibitor",
-    "pulseaudio/slider",
     "pulseaudio",
     "network",
-    "hyprland/language"
+    "niri/language"
   ],
-  /* === Modules Left === */
-  "custom/archicon": {
-    "format": "",
+  "clock": {
+    "timezone": "Europe/Paris",
+    "format": "{:%I:%M}",
+    "tooltip-format": "{calendar}",
+    "calendar": { "mode": "month" }
+  },
+  "custom/arch": {
+    "format": "󰣇",
     "on-click": "fuzzel",
     "tooltip": false
   },
-  "clock": {
-    "timezone": "Europe/Paris",
-    "format": "{:%I:%M  %d, %m}",
-    "tooltip-format": "{calendar}",
-    "calendar": {
-      "mode": "month"
-    }
-  },
   "cpu": {
-    "format": "{usage}% ",
-    "tooltip": true,
-    "tooltip-format": "Uso de CPU: {usage}%\nNúcleos: {cores}"
+    "format": "cpu {usage}%",
+    "tooltip-format": "CPU: {usage}%"
   },
   "memory": {
-    "format": "{}% 󰍛",
-    "tooltip": true,
-    "tooltip-format": "RAM en uso: {used} / {total} ({percentage}%)"
+    "format": "mem {}%",
+    "tooltip-format": "RAM: {used}/{total}GB"
   },
-  "disk": {
-    "format": "{percentage_free}% ",
-    "tooltip": true,
-    "tooltip-format": "Espacio libre: {free} / {total} ({percentage_free}%)"
+  "custom/gpu": {
+    "format": "gpu {}%",
+    "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits",
+    "exec-if": "command -v nvidia-smi",
+    "interval": 5,
+    "tooltip-format": "NVIDIA RTX 3060"
   },
   "temperature": {
-    "format": "{temperatureC}°C {icon}",
-    "tooltip": true,
-    "tooltip-format": "Temperatura actual: {temperatureC}°C\nCrítico si > 80°C",
-    "format-icons": [
-      ""
-    ]
+    "format": "{temperatureC}°C",
+    "tooltip-format": "Temp: {temperatureC}°C"
   },
-  /* === Modules Center === */
-  "hyprland/workspaces": {
+  "niri/workspaces": {
     "format": "{icon}",
     "format-icons": {
-      "default": "",
-      "active": ""
+      "default": "·",
+      "active": "●"
     },
-    "persistent-workspaces": {
-      "*": 2
-    },
+    "persistent-workspaces": { "*": 2 },
     "disable-scroll": true,
-    "all-outputs": true,
-    "show-special": true
+    "all-outputs": true
   },
-  /* === Modules Right === */
   "wlr/taskbar": {
     "format": "{icon}",
     "all-outputs": true,
     "active-first": true,
     "tooltip-format": "{name}",
     "on-click": "activate",
-    "on-click-middle": "close",
-    "ignore-list": [
-      "rofi"
-    ]
-  },
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "",
-      "deactivated": ""
-    }
-  },
-  "pulseaudio/slider": {
-    "format": "{volume}%",
-    "format-muted": " MUTE",
-    "step": 5,
-    "tooltip": false
+    "ignore-list": ["rofi", "fuzzel"]
   },
   "pulseaudio": {
-    "format": "{volume}% {icon}",
-    "format-muted": " {format_source}",
+    "format": "{icon}",
+    "format-muted": "🔇",
     "format-icons": {
-      "default": [
-        "",
-        ""
-      ]
-    }
+      "default": ["🔈", "🔊"]
+    },
+    "on-click": "pavucontrol"
   },
   "network": {
-    "format": "{ifname}",
-    "format-ethernet": "{ifname} 󰈀",
-    "format-disconnected": " ",
-    "tooltip-format": " {ifname} via {gwaddr}",
-    "tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
-    "tooltip-format-disconnected": "Disconnected",
-    "max-length": 50
+    "format": "net",
+    "format-ethernet": "eth",
+    "format-disconnected": "off",
+    "tooltip-format": "{ipaddr}/{cidr}"
   },
-  "hyprland/language": {
-    "format": "{} ",
-    "on-click": "hyprctl switchxkblayout at-translated-set-2-keyboard next",
-    "format-es": "ESP",
-    "format-en": "ENG"
+  "niri/language": {
+    "format": "{}",
+    "on-click": "niri msg action switch-layout",
+    "format-en": "EN",
+    "format-fr": "FR"
   }
 }
-
